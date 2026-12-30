@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182b27">
+<title>大晦日・年越しみくじ 2027｜新しい一年へのお告げ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800&display=swap');
+:root{--ink:#26313a;--deep:#101d2b;--gold:#d7b875;--cream:#f8f2e5;--paper:#fffdf7;--muted:#7c8275;--red:#a84d3d}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Noto Serif JP","Yu Mincho",serif;background:radial-gradient(ellipse at 50% 0%,#34465a 0%,#18283a 43%,#0d1723 100%);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#e6d6ad .65px,transparent .65px);background-size:11px 11px}
+.page{min-height:100vh;padding:28px 16px 48px;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.page:before,.page:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #d7b87535;border-radius:50%;pointer-events:none}
+.page:before{top:-170px;left:-100px;box-shadow:0 0 0 24px #c9a45b0b,0 0 0 48px #c9a45b0b}
+.page:after{bottom:-190px;right:-100px;box-shadow:0 0 0 24px #c9a45b0b,0 0 0 48px #c9a45b0b}
+.shell{width:min(100%,760px);position:relative;z-index:1}\n.shell:before{content:"✦　 ·　 ✧　 ·　 ✦";display:block;text-align:center;color:#e3c98780;font-size:13px;letter-spacing:1.1em;margin-bottom:13px}
+.top{text-align:center;color:#f7ecd4;margin-bottom:20px;text-shadow:0 2px 18px #0005}
+.kicker{font-size:11px;letter-spacing:.32em;color:#e3c987}
+h1{font-size:clamp(34px,8vw,58px);font-weight:600;letter-spacing:.13em;margin:8px 0 2px}
+.subtitle{font-size:12px;letter-spacing:.18em;color:#d9d0b9}
+.yearmark{display:inline-flex;align-items:center;gap:10px;color:#e3c987;font-size:12px;margin-top:16px}
+.yearmark:before,.yearmark:after{content:"";width:32px;height:1px;background:#a88a50}
+.card{background:linear-gradient(145deg,#fffaf0,#f4eddd);border:1px solid #d7b875;padding:clamp(22px,5vw,42px);box-shadow:0 18px 65px #0005;position:relative}
+.card:before{content:"";position:absolute;inset:7px;border:1px solid #d8c99f;pointer-events:none}
+.intro{text-align:center;position:relative;padding:14px 8px 20px}
+.sheep{font-size:48px;line-height:1.2;filter:grayscale(.25)}
+.intro h2{font-size:20px;font-weight:600;margin:12px 0 8px;letter-spacing:.08em}
+.intro p{font-size:13px;line-height:1.9;color:#69746a;margin:0 auto;max-width:520px}
+.badge{display:inline-block;margin-top:16px;padding:5px 14px;border:1px solid #c9a45b;color:#8c6c32;font-size:11px;letter-spacing:.16em}
+.draw-area{text-align:center;padding:12px 0 18px;position:relative}
+.draw-btn{border:0;background:linear-gradient(135deg,#1a3040,#0f1d2a);color:#f8edcf;padding:16px 42px;font:600 15px "Noto Serif JP",serif;letter-spacing:.18em;cursor:pointer;box-shadow:5px 5px 0 #c9a45b;transition:.2s}
+.draw-btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #d7b875;background:#263b4d}
+.draw-btn:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.hint{font-size:10px;color:#929080;margin-top:14px;letter-spacing:.08em}
+.result{display:none;position:relative;border-top:1px solid #d9cda9;padding-top:24px;margin-top:8px;animation:appear .65s ease}
+.result.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.result-head{text-align:center}
+.result-label{font-size:11px;letter-spacing:.25em;color:#8b7950}
+.rank{font-size:clamp(46px,10vw,66px);font-weight:700;letter-spacing:.12em;color:var(--red);margin:4px 0 0;text-shadow:1px 1px #e5d5b3}
+.rank-sub{font-size:12px;color:#80765f;letter-spacing:.12em}
+.message{max-width:520px;margin:18px auto 22px;text-align:center;font-size:14px;line-height:2.1}
+.message strong{color:#9a563d;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.stat{background:#f3eddd;border:1px solid #e2d7bc;padding:13px 14px;min-height:84px}
+.stat .label{font-size:10px;letter-spacing:.12em;color:#8a8068;margin-bottom:7px}
+.stat .value{font-size:14px;font-weight:600}
+.advice{margin-top:12px;padding:17px 18px;background:#eae5d4;border-left:3px solid var(--gold);font-size:13px;line-height:2}
+.advice b{display:block;font-size:11px;letter-spacing:.12em;color:#8b6b36;margin-bottom:4px}
+.bottom{text-align:center;margin-top:22px}
+.again{background:transparent;border:1px solid #9d8758;color:#5c553f;padding:11px 24px;font:500 12px "Noto Serif JP",serif;letter-spacing:.12em;cursor:pointer}
+.again:hover{background:#eee5d0}
+.share{display:inline-block;margin-left:8px;background:transparent;border:1px solid #b7a982;color:#5c553f;padding:11px 18px;font:500 12px "Noto Serif JP",serif;cursor:pointer}
+.foot{text-align:center;color:#b9b09b;font-size:10px;line-height:1.9;margin-top:18px}
+.foot a{color:#d9bd7c}
+.hidden{display:none!important}
+@media(max-width:480px){.card{padding:22px 18px}.grid{gap:8px}.stat{padding:11px}.share{margin:9px 0 0}.draw-btn{width:90%;max-width:310px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="shell">
+<header class="top" id="masthead">
+<div class="kicker">十二月三十一日 ・ 年越し特別企画</div>
+<h1>年越しみくじ</h1>
+<div class="subtitle">除夜の鐘とともに、新しい一年の運試し。</div>
+<div class="yearmark">二〇二六年 大晦日 → 二〇二七年 丁未</div>
+</header>
+<section class="card" aria-label="2027年のおみくじ">
+<div class="intro" id="intro">
+<div class="sheep" aria-hidden="true">🏮</div>
+<h2>一年の終わりに、来年の運勢を。</h2>
+<p>街に灯りがともり、遠くから除夜の鐘が聞こえる<br>
+大晦日。<br>
+今年一年をそっと振り返り、心を静めてから<br>
+おみくじを引きましょう。<br>
+あなたを待つ2027年には、どんな幸運が訪れる<br>
+でしょうか。</p>
+<div class="badge">年の瀬に願いを込めて ・ 新年へのお告げ</div>
+</div>
+<div class="draw-area" id="drawArea">
+<button class="draw-btn" id="drawBtn" type="button">来年の運勢を占う</button>
+<div class="hint">静かな気持ちで、運命の一枚をお引きください。</div>
+</div>
+<section class="result" id="result" aria-live="polite">
+<div class="result-head">
+<div class="result-label">除夜の鐘に願いを込めて ・ あなたの2027年</div>
+<div class="rank" id="rank">大吉</div>
+<div class="rank-sub" id="rankSub">大きな追い風が吹く一年</div>
+</div>
+<p class="message" id="message"></p>
+<div class="grid">
+<div class="stat"><div class="label">♡ 恋愛運</div><div class="value" id="love"></div></div>
+<div class="stat"><div class="label">￥ 金運</div><div class="value" id="money"></div></div>
+<div class="stat"><div class="label">✦ 仕事・学業運</div><div class="value" id="work"></div></div>
+<div class="stat"><div class="label">☘ 健康運</div><div class="value" id="health"></div></div>
+<div class="stat"><div class="label">ラッキーカラー</div><div class="value" id="color"></div></div>
+<div class="stat"><div class="label">ラッキーアイテム</div><div class="value" id="item"></div></div>
+</div>
+<div class="advice"><b>✧ 2027年へのお告げ</b><span id="advice"></span></div>
+<div class="bottom">
+<button class="again" id="againBtn" type="button">もう一度引く ↻</button>
+<button class="share" id="saveBtn" type="button">画像で保存</button>
+
+</div>
+</section>
+</section>
+<footer class="foot">
+<p>除夜の鐘が百八の煩悩を洗い流し、新しい年の幕が上がります。<br>2027年「丁未（ひのとひつじ）」が、穏やかで実りある一年となりますように。</p>
+<p>※このおみくじは大晦日のひとときを楽しむためのエンターテインメントです。<br>未来を確定・保証するものではありません。</p>
+</footer>
+</div>
+</main>
+<script>
+const fortunes = [
+{rank:"大吉",sub:"願いに光が差し込む一年",message:"これまで重ねてきた努力が、思いがけない形で実を結びそう。新しい挑戦にも追い風が吹きます。自信を持って一歩踏み出して。",love:"想いが通じやすい好機",money:"堅実な行動が実を結ぶ",work:"実力を発揮できるとき",health:"好調。休息も忘れずに",color:"朱色",item:"新しいノート",advice:"チャンスは準備した人のもとへ。やってみたいことを一つ、今年のうちに始めましょう。"},
+{rank:"中吉",sub:"人との縁が運を運ぶ一年",message:"周囲とのつながりが、あなたの可能性を広げてくれます。ひとりで抱え込まず、相談や協力を大切にすると道が開けます。",love:"会話の中に進展の予感",money:"交際費は未来への投資に",work:"協力プレーで成果アップ",health:"生活リズムを整えて吉",color:"若草色",item:"お気に入りのマグカップ",advice:"感謝の言葉を惜しまないこと。小さな気遣いが、大きな幸運の種になります。"},
+{rank:"小吉",sub:"小さな積み重ねが実る一年",message:"急がず、比べず、自分のペースを守ることが幸運の鍵。目立たない努力ほど、あとから確かな自信に変わります。",love:"焦らず距離を縮めて",money:"固定費の見直しが吉",work:"基礎固めに最適な時期",health:"睡眠の質を大切に",color:"空色",item:"歩きやすい靴",advice:"毎日ほんの少し続けられる習慣を作ってみて。年末には大きな変化を感じられるはず。"},
+{rank:"吉",sub:"新しい扉が開き始める一年",message:"いつもの景色に、新しい発見が隠れています。慣れた方法にこだわらず、少しだけ行動範囲を広げてみましょう。",love:"自然体の魅力が伝わる",money:"学びへの出費にツキ",work:"新しい役割に縁あり",health:"軽い運動を習慣に",color:"山吹色",item:"小さなポーチ",advice:"気になっていた場所へ出かけてみましょう。偶然の出会いが、次の目標を連れてきます。"},
+{rank:"末吉",sub:"後半に向けて運気が育つ一年",message:"今は結果を急がず、土台を整えるとき。ゆっくりでも歩みを止めなければ、後半にうれしい手応えが訪れそうです。",love:"思いやりが関係を深める",money:"計画的な貯蓄が味方に",work:"準備と見直しが成果に",health:"無理をため込まないで",color:"藤色",item:"ハンカチ",advice:"「今できること」を丁寧に。人と比べず、昨日の自分より一歩進めたら、それで十分です。"},
+{rank:"凶",sub:"立ち止まることも大切な一年",message:"思い通りに進まないときは、無理に押し切らず整える時間に。不要な荷物を下ろせば、本当に大切なものが見えてきます。",love:"決めつけず相手の話を聞く",money:"大きな買い物は慎重に",work:"確認を重ねてミスを防ぐ",health:"休む勇気を持って",color:"白",item:"温かい飲み物",advice:"凶は「気をつけて進もう」という合図。予定に余白を作り、身近な人に頼ることも忘れずに。"},
+{rank:"大吉",sub:"思いがけない幸運が舞い込む一年",message:"偶然の出会いや、ふとしたひらめきが大きな幸運の入口に。誘いには少しだけ前向きに応じてみて。",love:"何気ない会話から恋が芽生える",money:"うれしい臨時収入の兆し",work:"ひらめきが評価につながる",health:"心も体も軽やか",color:"黄金色",item:"小さな鈴",advice:"予定に少し余白を残して。思いがけない出来事を迎える場所を作りましょう。",godline:"幸運の足音は小さめ。スマホばかり見ていると聞き逃しますぞ。"},
+{rank:"中吉",sub:"好きなことが道をひらく一年",message:"夢中になれるものが、毎日に活気をくれます。趣味や学びを通じて、新しい仲間にも出会えそう。",love:"共通の趣味が距離を縮める",money:"好きなことへの出費は予算内で",work:"得意分野を伸ばして吉",health:"楽しみながら体を動かそう",color:"瑠璃色",item:"お気に入りのペン",advice:"「いつかやりたい」を「今月やってみる」に変えてみましょう。",godline:"道具を買っただけで満足せぬよう。まずは一回使うべし。"},
+{rank:"小吉",sub:"好奇心が幸運を連れてくる一年",message:"いつもと違う道、初めてのお店、知らないジャンル。小さな冒険の先に、気分を変える発見が待っています。",love:"新しい場所に出会いの気配",money:"衝動買いの前にひと呼吸",work:"新しい方法を試すと吉",health:"気分転換が元気のもと",color:"蜜柑色",item:"小さな地図やガイド",advice:"月に一度、初めてのことを試してみましょう。",godline:"道に迷っても、面白い店を見つけたら実質大吉。"},
+{rank:"吉",sub:"笑顔がめぐりめぐって返る一年",message:"あなたの明るさや優しさが、周りの人にも伝わるとき。気負わない笑顔が、思いがけない味方を増やしてくれます。",love:"笑顔がいちばんの魅力",money:"小さな節約が大きな安心に",work:"相談役として頼られそう",health:"よく笑い、よく眠ろう",color:"桜色",item:"写真や思い出の品",advice:"誰かを少しだけ笑顔にする行動を。",godline:"口角を上げるだけでも吉。顔の筋トレと思えば一石二鳥。"},
+{rank:"末吉",sub:"静かな準備が実を結ぶ一年",message:"表からは変化が見えなくても、水面下では力が育っています。学び直しや整理整頓に取り組むと、次の好機に強くなれます。",love:"聞き上手になると縁が深まる",money:"財布とサブスクを整理して吉",work:"準備した分だけ自信がつく",health:"休む日を先に決めよう",color:"深緑",item:"小さな貯金箱",advice:"身の回りをひとつ整えてみて。空いた場所に、新しい運が入り込んできます。",godline:"引き出しの奥の謎のコード。今こそ正体を確かめる時。"},
+{rank:"凶",sub:"足元を整えれば、運はまた巡る",message:"予定を詰め込みすぎたり、ひとりで頑張りすぎたりしていませんか。いったん深呼吸。順番をつければ、物事は少しずつほどけます。",love:"返事を急かさず、余裕を大切に",money:"うまい話には近づかないで",work:"確認と相談をいつもより丁寧に",health:"休息を最優先に",color:"灰桜色",item:"お気に入りのタオル",advice:"ひとつ手放し、ひとつ休み、ひとつ整える。",godline:"厄落としに部屋の床をひと拭き。ついでに落とし物も発見できるかも。"}
+ ];
+// 出現率を調整した抽選枠。大吉は控えめ、大凶も低確率で登場。
+const drawPool = [
+  ...fortunes.filter(f=>f.rank==="大吉").slice(0,2),
+  ...fortunes.filter(f=>f.rank==="中吉"),
+  ...fortunes.filter(f=>f.rank==="小吉"),
+  ...fortunes.filter(f=>f.rank==="吉"),
+  ...fortunes.filter(f=>f.rank==="末吉"),
+  ...fortunes.filter(f=>f.rank==="凶"),
+  {rank:"大凶",sub:"慎重さが未来を守る一年",message:"思いがけない壁に出会うことがあるかもしれません。焦って進まず、いったん立ち止まって状況を整えましょう。助けを借りることも大切です。",love:"思い込みを避け、丁寧に対話を",money:"大きな出費や契約は慎重に",work:"確認を重ね、無理な予定は避けて",health:"休息を優先し、無理をしない",color:"墨色",item:"小さな御守り",advice:"悪い流れは、慎重な一歩で変えられます。身近なことから整え、困ったときは信頼できる人に相談しましょう。"}
+];
+const $ = id => document.getElementById(id);
+function draw(){
+  const f=drawPool[Math.floor(Math.random()*drawPool.length)];
+  $("rank").textContent=f.rank;$("rankSub").textContent=f.sub;$("message").textContent=f.message;
+  ["love","money","work","health","color","item","advice"].forEach(k=>$(k).textContent=f[k]);
+  $("intro").classList.add("hidden");$("drawArea").classList.add("hidden");$("masthead").classList.add("hidden");
+  $("result").classList.remove("show");void $("result").offsetWidth;$("result").classList.add("show");
+  $("rank").style.color=f.rank==="大吉"?"#a84d3d":(f.rank==="凶"||f.rank==="大凶")?"#59635d":"#9a7540";
+  $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function reset(){
+  $("result").classList.remove("show");$("intro").classList.remove("hidden");$("drawArea").classList.remove("hidden");$("masthead").classList.remove("hidden");
+  $("drawBtn").focus();
+}
+
+function saveResultImage(){
+  const canvas=document.createElement("canvas");
+  const ctx=canvas.getContext("2d");
+  const W=1000, pad=72, inner=W-pad*2;
+  ctx.font='28px "Noto Serif JP", "Yu Mincho", serif';
+  const wrap=(text,maxWidth,font)=>{
+    ctx.font=font;
+    const lines=[]; let line="";
+    for(const ch of text){
+      if(ctx.measureText(line+ch).width>maxWidth && line){lines.push(line);line=ch;}
+      else line+=ch;
+    }
+    if(line)lines.push(line);
+    return lines;
+  };
+  const message=wrap($("message").textContent,inner-40,'28px "Noto Serif JP", "Yu Mincho", serif');
+  const advice=wrap($("advice").textContent,inner-70,'24px "Noto Serif JP", "Yu Mincho", serif');
+  const labels=[
+    ["♡ 恋愛運",$("love").textContent],["￥ 金運",$("money").textContent],
+    ["✦ 仕事・学業運",$("work").textContent],["☘ 健康運",$("health").textContent],
+    ["ラッキーカラー",$("color").textContent],["ラッキーアイテム",$("item").textContent]
+  ];
+  const cellW=(inner-24)/2, cellH=112, gridY=450;
+  const H=gridY+cellH*3+24+190;
+  canvas.width=W*2;canvas.height=H*2;ctx.scale(2,2);
+  ctx.fillStyle="#f8f2e5";ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#c9a45b";ctx.lineWidth=2;ctx.strokeRect(22,22,W-44,H-44);
+  ctx.strokeStyle="#d8c99f";ctx.lineWidth=1;ctx.strokeRect(32,32,W-64,H-64);
+  ctx.textAlign="center";ctx.fillStyle="#8b7950";ctx.font='20px "Noto Serif JP",serif';
+  ctx.fillText("除夜の鐘に願いを込めて ・ あなたの2027年",W/2,95);
+  ctx.fillStyle=$("rank").textContent==="大吉"?"#a84d3d":($("rank").textContent==="凶"||$("rank").textContent==="大凶")?"#59635d":"#9a7540";
+  ctx.font='bold 92px "Noto Serif JP",serif';ctx.fillText($("rank").textContent,W/2,205);
+  ctx.fillStyle="#80765f";ctx.font='23px "Noto Serif JP",serif';ctx.fillText($("rankSub").textContent,W/2,250);
+  ctx.fillStyle="#26313a";ctx.font='28px "Noto Serif JP",serif';
+  let my=310;message.forEach(line=>{ctx.fillText(line,W/2,my);my+=48;});
+  labels.forEach(([label,value],i)=>{
+    const x=pad+(i%2)*(cellW+24),y=gridY+Math.floor(i/2)*(cellH+16);
+    ctx.fillStyle="#f3eddd";ctx.fillRect(x,y,cellW,cellH);
+    ctx.strokeStyle="#e2d7bc";ctx.strokeRect(x,y,cellW,cellH);
+    ctx.textAlign="left";ctx.fillStyle="#8a8068";ctx.font='19px "Noto Serif JP",serif';ctx.fillText(label,x+20,y+34);
+    ctx.fillStyle="#26313a";ctx.font='bold 25px "Noto Serif JP",serif';
+    const vl=wrap(value,cellW-40,'bold 25px "Noto Serif JP",serif');
+    vl.slice(0,2).forEach((line,j)=>ctx.fillText(line,x+20,y+75+j*32));
+  });
+  const ay=gridY+3*(cellH+16)+6;
+  ctx.fillStyle="#eae5d4";ctx.fillRect(pad,ay,inner,150);
+  ctx.fillStyle="#8b6b36";ctx.textAlign="left";ctx.font='20px "Noto Serif JP",serif';
+  ctx.fillText("✧ 2027年へのお告げ",pad+24,ay+38);
+  ctx.fillStyle="#26313a";ctx.font='24px "Noto Serif JP",serif';
+  advice.slice(0,3).forEach((line,i)=>ctx.fillText(line,pad+24,ay+82+i*34));
+  ctx.textAlign="center";ctx.fillStyle="#8b7950";ctx.font='18px "Noto Serif JP",serif';
+  ctx.fillText("年越しみくじ  ・  2027",W/2,H-48);
+  const link=document.createElement("a");
+  link.download="2027_年越しみくじ.jpeg";link.href=canvas.toDataURL("image/jpeg",0.92);link.click();
+}
+$("saveBtn").addEventListener("click",saveResultImage);
+
+$("drawBtn").addEventListener("click",draw);
+$("againBtn").addEventListener("click",draw);
+</script>
+</body>
+</html>
